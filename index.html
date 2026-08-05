@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ស្វែងរកលេខបន្ទប់ និងលេខតុ - Bac II Position</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for premium UI icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'kantumruy': ['"Kantumruy Pro"', 'sans-serif'],
+                        'battambang': ['"Battambang"', 'sans-serif'],
+                        'inter': ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        'kh-maroon': '#8B1C31',
+                        'kh-maroon-dark': '#6B1425',
+                        'kh-gold': '#D4AF37',
+                        'kh-cream': '#F9F7F1',
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 40px -10px rgba(139, 28, 49, 0.1)',
+                        'premium-hover': '0 20px 40px -10px rgba(139, 28, 49, 0.2)',
+                        'seat-active': '0 0 20px rgba(139, 28, 49, 0.4), inset 0 0 0 2px rgba(212, 175, 55, 0.8)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pop-in': 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0eadd;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Glassmorphism styling for main card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Connecting lines for the columns */
+        .column-track {
+            position: absolute;
+            top: 20px;
+            bottom: 20px;
+            width: 4px;
+            background: #E5E0D5;
+            z-index: 0;
+            border-radius: 4px;
+            transform: translateX(-50%);
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1c8b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B1C31;
+        }
+
+        /* Input autofill fix for premium look */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active{
+            -webkit-box-shadow: 0 0 0 30px white inset !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800 font-inter flex flex-col pt-12 pb-24 px-4 sm:px-6 relative overflow-x-hidden">
+
+    <!-- Background decorative elements -->
+    <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-kh-maroon/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-kh-gold/10 rounded-full blur-3xl -z-10 pointer-events-none animate-float"></div>
+
+    <main class="max-w-3xl w-full mx-auto glass-card rounded-3xl shadow-premium p-6 sm:p-12 relative z-10 animate-fade-in-up">
+        
+        <!-- Official Header Text -->
+        <div class="text-center space-y-2 mb-10">
+            <h1 class="font-kantumruy font-bold text-lg sm:text-xl text-kh-maroon tracking-wide">
+                ព្រះរាជាណាចក្រកម្ពុជា ជាតិ សាសនា ព្រះមហាក្សត្រ
+            </h1>
+            <h2 class="font-battambang text-sm sm:text-base text-gray-600">
+                ក្រសួងអប់រំ យុវជន និងកីឡា
+            </h2>
+            
+            <div class="py-6 mt-4 relative">
+                <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div class="w-full border-t border-gray-200"></div>
+                </div>
+                <div class="relative flex justify-center">
+                    <span class="bg-white px-4 text-2xl sm:text-3xl font-kantumruy font-bold text-gray-800 shadow-sm rounded-full py-2 border border-gray-100">
+                        ស្វែងរកលេខបន្ទប់ និងលេខតុ
+                    </span>
+                </div>
+            </div>
+            <p class="font-battambang text-gray-500 text-sm">ប្រឡងសញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ (បាក់ឌុប)</p>
+        </div>
+
+        <!-- Search Input Area -->
+        <div class="max-w-md mx-auto mb-10">
+            <label for="seat-input" class="block font-battambang text-sm font-medium text-gray-700 mb-2">
+                បញ្ចូលលេខរៀងរបស់អ្នក (ឧ. ៧៥ ឬ 75)
+            </label>
+            <div class="relative flex items-center">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <i class="ph ph-identification-card text-2xl text-gray-400"></i>
+                </div>
+                <input type="number" id="seat-input" 
+                    class="block w-full pl-12 pr-32 py-4 text-xl border-2 border-gray-200 rounded-2xl focus:ring-0 focus:border-kh-maroon transition-colors bg-gray-50 focus:bg-white placeholder-gray-300 font-bold text-gray-700" 
+                    placeholder="75" min="1" onkeypress="handleKeyPress(event)">
+                <button onclick="calculatePosition()" 
+                    class="absolute right-2 top-2 bottom-2 bg-kh-maroon hover:bg-kh-maroon-dark text-white font-battambang font-medium px-6 rounded-xl transition-all shadow-md hover:shadow-lg active:scale-95 flex items-center gap-2">
+                    <i class="ph ph-magnifying-glass text-lg"></i>
+                    <span>ស្វែងរក</span>
+                </button>
+            </div>
+            <p id="error-message" class="text-red-500 text-sm mt-2 font-battambang hidden opacity-0 transition-opacity">សូមបញ្ចូលលេខរៀងត្រឹមត្រូវ!</p>
+        </div>
+
+        <!-- Results Section (Hidden initially) -->
+        <div id="results-container" class="hidden mb-12 animate-pop-in">
+            <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                <!-- Room Card -->
+                <div class="bg-kh-cream rounded-2xl p-6 border border-kh-gold/30 text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-kh-gold/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <p class="font-battambang text-sm text-gray-600 mb-2 relative z-10">លេខបន្ទប់</p>
+                    <p id="result-room" class="font-kantumruy text-4xl sm:text-5xl font-bold text-kh-maroon relative z-10">
+                        --
+                    </p>
+                </div>
+                
+                <!-- Table Card -->
+                <div class="bg-kh-cream rounded-2xl p-6 border border-kh-gold/30 text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+                    <div class="absolute -left-4 -bottom-4 w-16 h-16 bg-kh-gold/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <p class="font-battambang text-sm text-gray-600 mb-2 relative z-10">លេខតុ</p>
+                    <p id="result-table" class="font-kantumruy text-4xl sm:text-5xl font-bold text-kh-maroon relative z-10">
+                        --
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Classroom Visualizer -->
+        <div id="classroom-section" class="hidden border-t border-gray-200 pt-10">
+            <div class="flex justify-between items-end mb-6">
+                <h3 class="font-battambang font-bold text-gray-800 text-lg flex items-center gap-2">
+                    <i class="ph-fill ph-chalkboard text-kh-maroon text-xl"></i>
+                    ទីតាំងតុក្នុងបន្ទប់ (តាមលំនាំដើម)
+                </h3>
+                <div class="flex items-center gap-2 text-xs font-battambang text-gray-500">
+                    <div class="w-3 h-3 bg-kh-maroon rounded-full"></div> តុរបស់អ្នក
+                </div>
+            </div>
+
+            <!-- Front of class indicator -->
+            <div class="w-1/2 mx-auto bg-gray-200 rounded-t-xl py-2 text-center text-xs font-battambang text-gray-500 mb-8 border-b-4 border-gray-300">
+                ក្ដារខៀន (ខាងមុខ)
+            </div>
+
+            <!-- CSS Grid for exact placement -->
+            <!-- 7 Rows, 4 Columns relative placement -->
+            <div class="relative max-w-lg mx-auto bg-white p-6 rounded-2xl shadow-inner border border-gray-100">
+                
+                <!-- Decorative Column Connectors (Rendered dynamically via JS) -->
+                <div id="column-tracks" class="absolute inset-0 pointer-events-none"></div>
+
+                <!-- Actual Grid -->
+                <div id="classroom-grid" class="grid grid-cols-4 grid-rows-7 gap-3 sm:gap-4 relative z-10 min-h-[400px]">
+                    <!-- Grid items will be injected here via JavaScript -->
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 text-xs font-battambang text-gray-400">
+                *ជួរទី១រាប់ពីក្រោយ, ទី២រាប់ពីមុខ, ទី៣ពីក្រោយ, ទី៤(៧តុ)រាប់ពីមុខ
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Helper to convert Arabic to Khmer Numerals for premium authentic feel
+        const toKhmerNum = (numStr) => {
+            const khmerNums = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+            return String(numStr).split('').map(char => {
+                if (char >= '0' && char <= '9') return khmerNums[parseInt(char)];
+                return char;
+            }).join('');
+        };
+
+        // Determine Exact Grid Coordinates based on rules:
+        // Col 1: Starts from back (Row 6 up to 1) - 6 items
+        // Col 2: Starts from front (Row 1 down to 6) - 6 items
+        // Col 3: Starts from back (Row 6 up to 1) - 6 items
+        // Col 4: Starts from front (Row 1 down to 7) - 7 items
+        const getGridPosition = (tableNumber) => {
+            if (tableNumber >= 1 && tableNumber <= 6) {
+                // Col 1: Bottom to Top (Rows 6 -> 1)
+                return { row: 7 - tableNumber, col: 1 };
+            } 
+            else if (tableNumber >= 7 && tableNumber <= 12) {
+                // Col 2: Top to Bottom (Rows 1 -> 6)
+                return { row: tableNumber - 6, col: 2 };
+            } 
+            else if (tableNumber >= 13 && tableNumber <= 18) {
+                // Col 3: Bottom to Top (Rows 6 -> 1)
+                return { row: 19 - tableNumber, col: 3 };
+            } 
+            else if (tableNumber >= 19 && tableNumber <= 25) {
+                // Col 4: Top to Bottom (Rows 1 -> 7)
+                return { row: tableNumber - 18, col: 4 };
+            }
+            return { row: 1, col: 1 }; // Fallback
+        };
+
+        const handleKeyPress = (e) => {
+            if (e.key === 'Enter') {
+                calculatePosition();
+            }
+        };
+
+        const calculatePosition = () => {
+            const inputEl = document.getElementById('seat-input');
+            const errorEl = document.getElementById('error-message');
+            const resultsContainer = document.getElementById('results-container');
+            const classroomSection = document.getElementById('classroom-section');
+            
+            let seatNum = parseInt(inputEl.value);
+
+            // Validation
+            if (isNaN(seatNum) || seatNum < 1) {
+                errorEl.classList.remove('hidden');
+                setTimeout(() => errorEl.classList.remove('opacity-0'), 10);
+                resultsContainer.classList.add('hidden');
+                classroomSection.classList.add('hidden');
+                return;
+            }
+
+            errorEl.classList.add('opacity-0');
+            setTimeout(() => errorEl.classList.add('hidden'), 300);
+
+            // Core Formula Application as requested
+            // E.g. 75 / 25 = 3
+            // Room = 3 + 0 = 3
+            // Table = 25
+            const totalPerRoom = 25;
+            let roomNumber = Math.ceil(seatNum / totalPerRoom);
+            let tableNumber = seatNum % totalPerRoom;
+            if (tableNumber === 0) tableNumber = totalPerRoom;
+
+            // Show results UI
+            resultsContainer.classList.remove('hidden');
+            classroomSection.classList.remove('hidden');
+
+            // Set text (Animated counter effect for premium feel)
+            animateNumber('result-room', roomNumber, true);
+            animateNumber('result-table', tableNumber, true);
+
+            // Render Classroom Grid
+            renderClassroom(tableNumber);
+
+            // Scroll down smoothly on mobile
+            if (window.innerWidth < 640) {
+                setTimeout(() => {
+                    resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        };
+
+        const renderClassroom = (activeTableNumber) => {
+            const gridEl = document.getElementById('classroom-grid');
+            const tracksEl = document.getElementById('column-tracks');
+            
+            gridEl.innerHTML = '';
+            tracksEl.innerHTML = '';
+
+            // Draw Column Background Tracks for visual connection
+            const colsCount = 4;
+            for (let c = 1; c <= colsCount; c++) {
+                const track = document.createElement('div');
+                track.className = 'column-track';
+                // Calculate percentage position based on 4 columns
+                // Left offset: 12.5%, 37.5%, 62.5%, 87.5%
+                const leftPercent = ((c - 1) * 25) + 12.5;
+                track.style.left = `${leftPercent}%`;
+                tracksEl.appendChild(track);
+            }
+
+            // Draw 25 Seats
+            for (let i = 1; i <= 25; i++) {
+                const pos = getGridPosition(i);
+                
+                const seat = document.createElement('div');
+                const isActive = (i === activeTableNumber);
+                
+                // Base Classes for premium look
+                let classes = 'relative flex items-center justify-center font-inter font-bold text-sm sm:text-base rounded-lg sm:rounded-xl transition-all duration-500 z-10 w-full h-12 sm:h-14 ';
+                
+                if (isActive) {
+                    classes += 'bg-kh-maroon text-white shadow-seat-active transform scale-110 z-20';
+                } else {
+                    classes += 'bg-white text-gray-500 border-2 border-gray-200 hover:border-gray-300 shadow-sm';
+                }
+
+                seat.className = classes;
+                seat.style.gridRow = pos.row;
+                seat.style.gridColumn = pos.col;
+
+                // Add pop-in animation delay based on seat number for cascading effect
+                seat.style.animation = `popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards`;
+                seat.style.animationDelay = `${i * 0.02}s`;
+                seat.style.opacity = '0'; // Starting state for animation
+
+                seat.innerHTML = `<span>${i}</span>`;
+                
+                // Add glowing indicator dot for active seat
+                if (isActive) {
+                    const glow = document.createElement('div');
+                    glow.className = 'absolute -top-1 -right-1 w-3 h-3 bg-kh-gold rounded-full animate-ping';
+                    seat.appendChild(glow);
+                    
+                    const dot = document.createElement('div');
+                    dot.className = 'absolute -top-1 -right-1 w-3 h-3 bg-kh-gold rounded-full';
+                    seat.appendChild(dot);
+                }
+
+                gridEl.appendChild(seat);
+            }
+        };
+
+        // Premium number counting animation
+        const animateNumber = (elementId, endValue, convertToKhmer = false) => {
+            const obj = document.getElementById(elementId);
+            let start = 0;
+            const duration = 800; // ms
+            const frameDuration = 1000 / 60;
+            const totalFrames = Math.round(duration / frameDuration);
+            let frame = 0;
+
+            const counter = setInterval(() => {
+                frame++;
+                const progress = frame / totalFrames;
+                // Easing function (easeOutExpo)
+                const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                
+                const currentVal = Math.round(start + (endValue - start) * easeProgress);
+                
+                obj.innerText = convertToKhmer ? toKhmerNum(currentVal) : currentVal;
+
+                if (frame === totalFrames) {
+                    clearInterval(counter);
+                    obj.innerText = convertToKhmer ? toKhmerNum(endValue) : endValue;
+                }
+            }, frameDuration);
+        };
+    </script>
+</body>
+</html>
